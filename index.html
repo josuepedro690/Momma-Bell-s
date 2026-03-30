@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momma Bell's — Jefferson, GA</title>
+<meta name="description" content="Momma Bell's in Jefferson, GA. Southern comfort food, best wings, homestyle cooking. Call (706) 387-8107.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1A0A00;
+    --surface: #240E00;
+    --surface2: #2E1400;
+    --gold: #D4943A;
+    --gold-light: #F0B85A;
+    --cream: #F5EDD8;
+    --red: #8B1A1A;
+    --red-light: #B02020;
+    --text: #EEE0C8;
+    --muted: #9A8060;
+    --white: #FFF8F0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Crimson Pro',serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; width:100%; z-index:200;
+    padding:1rem 4rem;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(26,10,0,0.95); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(212,148,58,0.2);
+  }
+  .logo { font-family:'Cinzel',serif; font-size:1.3rem; color:var(--gold); letter-spacing:2px; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:0.88rem; letter-spacing:1px; transition:color 0.2s; font-family:'Cinzel',serif; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { border:1px solid var(--gold); color:var(--gold); padding:0.6rem 1.5rem; text-decoration:none; font-size:0.8rem; font-family:'Cinzel',serif; letter-spacing:1px; transition:all 0.2s; }
+  .nav-cta:hover { background:var(--gold); color:var(--bg); }
+
+  .hero {
+    min-height:100vh; padding-top:72px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; position:relative; overflow:hidden;
+    padding:8rem 2rem 4rem;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 30%, rgba(212,148,58,0.1),transparent 60%),
+               radial-gradient(ellipse at 20% 80%, rgba(139,26,26,0.15),transparent 50%);
+  }
+  .hero-line { width:60px; height:2px; background:var(--gold); margin:0 auto 2rem; animation:fadeUp 0.7s ease both; }
+  .hero h1 { font-family:'Cinzel',serif; font-size:clamp(3rem,7vw,6rem); color:var(--white); letter-spacing:4px; line-height:1.1; margin-bottom:0.5rem; animation:fadeUp 0.7s ease both 0.1s; }
+  .hero h1 span { color:var(--gold); }
+  .hero-sub { font-family:'Crimson Pro',serif; font-style:italic; font-size:clamp(1.2rem,2.5vw,1.8rem); color:var(--muted); margin-bottom:2rem; letter-spacing:2px; animation:fadeUp 0.7s ease both 0.2s; }
+  .hero p { max-width:500px; color:var(--muted); font-size:1.05rem; line-height:1.9; margin-bottom:3rem; animation:fadeUp 0.7s ease both 0.3s; }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fadeUp 0.7s ease both 0.4s; }
+  .btn-gold { background:var(--gold); color:var(--bg); padding:1rem 2.5rem; text-decoration:none; font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:1.5px; transition:all 0.25s; }
+  .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-ghost { border:1px solid rgba(212,148,58,0.4); color:var(--gold); padding:1rem 2.5rem; text-decoration:none; font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:1.5px; transition:all 0.25s; }
+  .btn-ghost:hover { background:rgba(212,148,58,0.08); }
+
+  .divider { display:flex; align-items:center; gap:1.5rem; padding:0 5rem; }
+  .divider-line { flex:1; height:1px; background:rgba(212,148,58,0.15); }
+  .divider-icon { color:var(--gold); font-size:1rem; }
+
+  .about { padding:8rem 5rem; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; background:var(--surface); }
+  .section-tag { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; display:block; }
+  .section-title { font-family:'Cinzel',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--white); line-height:1.2; margin-bottom:1.5rem; letter-spacing:1px; }
+  .about p { color:var(--muted); line-height:1.95; font-size:1rem; margin-bottom:1rem; }
+  .highlights { display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+  .hl-item { display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; background:rgba(212,148,58,0.06); border:1px solid rgba(212,148,58,0.15); }
+  .hl-item:hover { border-color:rgba(212,148,58,0.4); }
+  .hl-icon { font-size:1.3rem; flex-shrink:0; }
+  .hl-text { color:var(--text); font-size:0.95rem; }
+  .info-box { background:var(--surface2); border:1px solid rgba(212,148,58,0.15); padding:2.5rem; }
+  .info-tag { font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:4px; color:var(--gold); margin-bottom:1.5rem; display:block; }
+  .info-row { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.06); align-items:flex-start; }
+  .info-row:last-of-type { border:none; }
+  .info-icon { font-size:1.1rem; flex-shrink:0; margin-top:0.1rem; }
+  .info-label { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); }
+  .info-val { color:var(--white); font-size:0.95rem; margin-top:0.2rem; }
+
+  .menu-section { padding:8rem 5rem; background:var(--bg); }
+  .menu-header { text-align:center; margin-bottom:4rem; }
+  .menu-cats { display:flex; justify-content:center; gap:0.5rem; margin-bottom:3rem; flex-wrap:wrap; }
+  .cat-btn { border:1px solid rgba(212,148,58,0.25); color:var(--muted); background:transparent; padding:0.5rem 1.5rem; font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:1px; cursor:pointer; transition:all 0.2s; }
+  .cat-btn.active, .cat-btn:hover { background:var(--gold); color:var(--bg); border-color:var(--gold); }
+  .menu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0; max-width:900px; margin:0 auto; border:1px solid rgba(212,148,58,0.12); }
+  .menu-item { padding:1.5rem 2rem; border-bottom:1px solid rgba(212,148,58,0.08); display:flex; justify-content:space-between; align-items:flex-start; transition:background 0.2s; }
+  .menu-item:hover { background:rgba(212,148,58,0.04); }
+  .menu-item:nth-child(odd) { border-right:1px solid rgba(212,148,58,0.08); }
+  .mi-name { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--white); margin-bottom:0.3rem; letter-spacing:0.5px; }
+  .mi-desc { color:var(--muted); font-size:0.82rem; font-style:italic; }
+  .mi-price { color:var(--gold); font-family:'Cinzel',serif; font-size:0.95rem; white-space:nowrap; margin-left:1rem; }
+
+  .reviews { padding:8rem 5rem; background:var(--surface); }
+  .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .rev-card { background:var(--surface2); border:1px solid rgba(212,148,58,0.1); padding:2rem; transition:border-color 0.3s; }
+  .rev-card:hover { border-color:rgba(212,148,58,0.35); }
+  .rev-stars { color:var(--gold); margin-bottom:1rem; letter-spacing:2px; }
+  .rev-text { color:var(--muted); font-size:0.92rem; line-height:1.8; font-style:italic; margin-bottom:1.5rem; }
+  .rev-author { display:flex; align-items:center; gap:0.8rem; }
+  .rev-av { width:38px; height:38px; background:var(--red); display:flex; align-items:center; justify-content:center; color:white; font-family:'Cinzel',serif; font-size:0.9rem; flex-shrink:0; }
+  .rev-name { color:var(--white); font-size:0.85rem; font-family:'Cinzel',serif; letter-spacing:0.5px; }
+  .rev-sub { color:var(--muted); font-size:0.72rem; }
+
+  .contact { padding:8rem 5rem; background:var(--bg); display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+  .contact h2 { font-family:'Cinzel',serif; font-size:clamp(2rem,3vw,2.8rem); color:var(--white); margin-bottom:1rem; letter-spacing:1px; }
+  .contact > div > p { color:var(--muted); line-height:1.85; margin-bottom:2rem; font-size:1rem; }
+  .cinfo-list { display:flex; flex-direction:column; gap:1rem; }
+  .cinfo { display:flex; align-items:center; gap:1rem; background:var(--surface); border:1px solid rgba(212,148,58,0.12); padding:1.2rem 1.5rem; transition:border-color 0.2s; }
+  .cinfo:hover { border-color:rgba(212,148,58,0.35); }
+  .cinfo-icon { width:38px; height:38px; background:var(--gold); display:flex; align-items:center; justify-content:center; color:var(--bg); font-size:1rem; flex-shrink:0; }
+  .cinfo-label { font-family:'Cinzel',serif; font-size:0.6rem; color:var(--muted); letter-spacing:2px; }
+  .cinfo-val { color:var(--white); font-size:0.92rem; margin-top:0.15rem; }
+  .hours-card { background:var(--surface); border:1px solid rgba(212,148,58,0.15); padding:2.5rem; }
+  .hours-card h3 { font-family:'Cinzel',serif; font-size:1rem; color:var(--gold); margin-bottom:1.5rem; letter-spacing:2px; }
+  .h-row { display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.9rem; }
+  .h-row:last-of-type { border:none; }
+  .h-day { color:var(--muted); }
+  .h-time { color:var(--gold-light); }
+  .h-closed { color:rgba(255,255,255,0.2); }
+  .call-btn { display:block; text-align:center; background:var(--gold); color:var(--bg); padding:1rem; text-decoration:none; font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:2px; margin-top:1.5rem; transition:all 0.25s; }
+  .call-btn:hover { background:var(--gold-light); transform:translateY(-2px); }
+
+  footer { background:var(--surface); border-top:1px solid rgba(212,148,58,0.12); padding:2.5rem 5rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); letter-spacing:2px; }
+  .footer-copy { color:var(--muted); font-size:0.78rem; }
+  .footer-links { display:flex; gap:1.5rem; }
+  .footer-links a { color:var(--muted); text-decoration:none; font-size:0.78rem; font-family:'Cinzel',serif; letter-spacing:1px; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:960px){
+    nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+    .hero{padding:6rem 1.5rem 3rem;}
+    .about,.contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+    .menu-section,.reviews{padding:4rem 1.5rem;}
+    .menu-grid,.reviews-grid{grid-template-columns:1fr;}
+    .menu-item:nth-child(odd){border-right:none;}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Momma Bell's</div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:7063878107" class="nav-cta">📞 Call Us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-line"></div>
+  <h1>Momma<br><span>Bell's</span></h1>
+  <p class="hero-sub">Southern Soul Food · Jefferson, Georgia</p>
+  <p>Walk in as a stranger, leave as a friend. Real Southern cooking made with love — the best wings, burgers, and home-cooked plates in Jefferson.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-gold">🍽 See Our Menu</a>
+    <a href="tel:7063878107" class="btn-ghost">📞 (706) 387-8107</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <span class="section-tag">Our Story</span>
+    <h2 class="section-title">Real Southern Cooking Since Day One</h2>
+    <p>Momma Bell's is Jefferson's best kept secret. Tucked away on Washington Street, we serve real Southern soul food made fresh every single day — from our legendary lemon pepper wings to our hand-formed burgers and crispy onion rings.</p>
+    <p>The owners are kind, the food is generous, and every customer gets treated like family. That's the Momma Bell's promise.</p>
+    <div class="highlights">
+      <div class="hl-item"><span class="hl-icon">🍗</span><span class="hl-text">Best wings in Jefferson — lemon pepper & hot</span></div>
+      <div class="hl-item"><span class="hl-icon">🍔</span><span class="hl-text">Hand-formed burgers with fresh never-frozen beef</span></div>
+      <div class="hl-item"><span class="hl-icon">🧅</span><span class="hl-text">Legendary thick-cut onion rings</span></div>
+      <div class="hl-item"><span class="hl-icon">❤️</span><span class="hl-text">Family owned — owners greet every customer</span></div>
+    </div>
+  </div>
+  <div class="info-box">
+    <span class="info-tag">Find Us</span>
+    <div class="info-row"><span class="info-icon">📍</span><div><div class="info-label">Address</div><div class="info-val">1030 Washington St, Jefferson, GA 30549</div></div></div>
+    <div class="info-row"><span class="info-icon">📞</span><div><div class="info-label">Phone</div><div class="info-val">(706) 387-8107</div></div></div>
+    <div class="info-row"><span class="info-icon">⭐</span><div><div class="info-label">Google Rating</div><div class="info-val" style="color:var(--gold)">★★★★★ 4.7 — 165 Reviews</div></div></div>
+    <div style="margin-top:1.5rem;">
+      <a href="tel:7063878107" class="call-btn">📞 CALL (706) 387-8107</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <span class="section-tag" style="text-align:center;display:block;">What We Serve</span>
+    <h2 class="section-title" style="text-align:center;">Fresh Made, <span style="color:var(--gold)">Every Day</span></h2>
+  </div>
+  <div class="menu-cats">
+    <button class="cat-btn active">All</button>
+    <button class="cat-btn">Wings</button>
+    <button class="cat-btn">Burgers</button>
+    <button class="cat-btn">Sides</button>
+    <button class="cat-btn">Drinks</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item"><div><div class="mi-name">Lemon Pepper Wings</div><div class="mi-desc">Crispy, juicy, tossed in signature seasoning</div></div><div class="mi-price">$12.99</div></div>
+    <div class="menu-item"><div><div class="mi-name">Hot Wings</div><div class="mi-desc">Classic Buffalo heat, served with ranch</div></div><div class="mi-price">$12.99</div></div>
+    <div class="menu-item"><div><div class="mi-name">Bacon Cheeseburger</div><div class="mi-desc">Hand-formed beef, crispy bacon, house sauce</div></div><div class="mi-price">$10.99</div></div>
+    <div class="menu-item"><div><div class="mi-name">Thick-Cut Onion Rings</div><div class="mi-desc">Lightly breaded, golden fried</div></div><div class="mi-price">$4.99</div></div>
+    <div class="menu-item"><div><div class="mi-name">Fried Catfish Plate</div><div class="mi-desc">Southern seasoned, with 2 sides</div></div><div class="mi-price">$13.99</div></div>
+    <div class="menu-item"><div><div class="mi-name">Mac & Cheese</div><div class="mi-desc">Creamy homestyle side dish</div></div><div class="mi-price">$3.99</div></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div style="text-align:center;">
+    <span class="section-tag" style="display:block;">Customer Reviews</span>
+    <h2 class="section-title">What Jefferson <span style="color:var(--gold)">Loves</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Randomly stopped here for a quick bite and left knowing I would be coming back ANYTIME I can! The lemon pepper wings could be contenders for best wings in Atlanta!"</p><div class="rev-author"><div class="rev-av">M</div><div><div class="rev-name">Marcus T.</div><div class="rev-sub">Jefferson, GA · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Best southern fried chicken, squash casserole, corn muffins and green beans. Anita is just the sweetest. Y'all this is a family restaurant in Jefferson and worth going!"</p><div class="rev-author"><div class="rev-av">L</div><div><div class="rev-name">Linda K.</div><div class="rev-sub">Jefferson, GA · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"DELICIOUS!! Burgers & club sandwich are great. The owners are so kind and friendly — they treat you like family. Definitely one of our new favorite spots!"</p><div class="rev-author"><div class="rev-av">A</div><div><div class="rev-name">Amanda R.</div><div class="rev-sub">Jefferson, GA · Google Review</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="section-tag">Visit Us</span>
+    <h2>Come Eat With Us</h2>
+    <p>Walk in as a stranger, leave as a friend. We're open 6 days a week and always ready to serve you something delicious.</p>
+    <div class="cinfo-list">
+      <div class="cinfo"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Address</div><div class="cinfo-val">1030 Washington St, Jefferson, GA 30549</div></div></div>
+      <div class="cinfo"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val">(706) 387-8107</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hours-card">
+      <h3>HOURS</h3>
+      <div class="h-row"><span class="h-day">Monday</span><span class="h-time">7:00 AM – 6:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Tuesday</span><span class="h-closed">Closed</span></div>
+      <div class="h-row"><span class="h-day">Wednesday – Friday</span><span class="h-time">7:00 AM – 6:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Saturday – Sunday</span><span class="h-time">7:00 AM – 6:00 PM</span></div>
+      <a href="tel:7063878107" class="call-btn">📞 CALL (706) 387-8107</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Momma Bell's</div>
+  <div class="footer-copy">© 2025 Momma Bell's · Jefferson, GA · All rights reserved.</div>
+  <div class="footer-links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
